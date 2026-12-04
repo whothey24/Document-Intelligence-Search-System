@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Database Design Basics",
+    "category": "Databases",
+    "description": "Plan tables, relationships and constraints for a small application.",
+    "content": "Database design starts with the entities an application needs. Give each table a primary key and use foreign keys to describe relationships. Normalize repeated data into separate tables. Use unique constraints for business identifiers and check constraints for valid values. A fictional bookshop stores books, authors and orders in separate tables. Review query patterns before choosing indexes."
+  },
+  {
+    "name": "SQL Index Tuning",
+    "category": "Databases",
+    "description": "Use query plans and indexes to improve database performance.",
+    "content": "An index helps the database locate rows without scanning every record. Inspect the query plan before adding an index. A composite index on customer_id and created_at supports a customer order history query. Extra indexes increase write costs and disk usage. Measure database performance using realistic data and remove redundant indexes."
+  },
+  {
+    "name": "Backup and Recovery Plan",
+    "category": "Operations",
+    "description": "Create reliable backups and practise restoring stored data.",
+    "content": "A backup is useful only when recovery works. Schedule a daily database backup and store an encrypted copy separately. Test recovery in a temporary environment every month. Record the time required to restore data and check row counts after recovery. The fictional Willow library accepts a recovery point of one day."
+  },
+  {
+    "name": "REST API Design",
+    "category": "Backend",
+    "description": "Design clear resource endpoints and predictable HTTP responses.",
+    "content": "A REST API exposes resources through URLs. Use GET to read, POST to create, PUT to replace and DELETE to remove a resource. Return 201 after creation, 404 for a missing record and 409 for a duplicate. Validate request fields before writing to the database. Keep error responses consistent so clients can display useful messages."
+  },
+  {
+    "name": "Password Storage Guide",
+    "category": "Security",
+    "description": "Protect credentials with password hashing and sensible policies.",
+    "content": "Never store a password as plain text. Use a dedicated password hashing algorithm with a unique salt. Authentication checks who a user is; authorization decides what that user can access. Rate limit repeated login attempts. Avoid writing credentials or session tokens to application logs. This guide describes a fictional reading club."
+  },
+  {
+    "name": "Role Based Access",
+    "category": "Security",
+    "description": "Map permissions to roles and check access at resource boundaries.",
+    "content": "Authorization controls actions after authentication. A reader can view published articles, an editor can update drafts and an administrator can manage roles. Check permissions on the server for each request. Deny access by default and test cross-user resource access. Keep a record of changes to sensitive permissions."
+  },
+  {
+    "name": "Cache Invalidation Notes",
+    "category": "Backend",
+    "description": "Reduce repeated work with a short-lived application cache.",
+    "content": "A cache stores a reusable result for faster access. Cache popular product summaries for sixty seconds and remove the cached value when a product changes. Choose a cache key that includes all inputs affecting the response. Track cache hits and misses to measure performance. Do not cache sensitive responses without considering access boundaries."
+  },
+  {
+    "name": "Background Job Retries",
+    "category": "Backend",
+    "description": "Handle temporary failures without processing a task twice.",
+    "content": "Move slow email delivery and report generation into background jobs. Retry temporary network failures with exponential backoff. Give each job an idempotency key so a retry does not create a duplicate payment or message. Send permanently failing jobs to a review queue. Set a maximum number of attempts."
+  },
+  {
+    "name": "Application Logging",
+    "category": "Operations",
+    "description": "Write useful logs for diagnosing failed requests.",
+    "content": "Use structured logging with a request identifier, severity and timestamp. Record enough context to investigate a failure without storing private data. Monitor error rates and response duration. A fictional parcel service logs delivery job failures with a parcel reference. Set log retention and review noisy messages regularly."
+  },
+  {
+    "name": "API Testing Checklist",
+    "category": "Testing",
+    "description": "Cover successful requests, validation and persistence failures.",
+    "content": "Test API endpoints through HTTP as well as testing small functions directly. Include missing required fields, malformed JSON, invalid identifiers and duplicate data. Verify that changes persist after restarting the application. Simulate a database failure and check that the API returns a controlled response. Keep tests independent by creating a temporary database."
+  },
+  {
+    "name": "Search Ranking Primer",
+    "category": "Search",
+    "description": "Rank text results using term frequency and document rarity.",
+    "content": "Keyword search tokenizes a query and compares its terms with stored text. BM25 rewards matching terms while limiting the benefit of repeated words. Inverse document frequency makes rare terms more useful than common terms. Weight matches in the title more strongly than matches in body content. Evaluate ranking with a small set of expected queries."
+  },
+  {
+    "name": "Semantic Retrieval Overview",
+    "category": "Search",
+    "description": "Understand embeddings and the tradeoffs of meaning-based retrieval.",
+    "content": "Semantic search represents text as embeddings and compares vectors by similarity. It can connect different words with related meanings, but needs a model and a retrieval index. Hybrid search combines keyword evidence with semantic similarity. Check retrieval quality before adding an external service. Similarity scores are not factual confidence estimates."
+  },
+  {
+    "name": "Accessible Form Design",
+    "category": "Frontend",
+    "description": "Make forms readable and usable with a keyboard.",
+    "content": "Give each input a visible label and explain required fields. Show validation messages next to the form. Support keyboard navigation and move focus appropriately when a dialog opens. Use sufficient color contrast and announce loading or error states. A fictional event registration page should work on narrow screens."
+  },
+  {
+    "name": "Pagination Patterns",
+    "category": "Backend",
+    "description": "Choose between offset and cursor pagination for lists.",
+    "content": "Offset pagination is easy to implement for small lists. Cursor pagination works better for large changing datasets because it continues from a stable sort key. Always specify a deterministic order. Include a unique identifier as a tie breaker when sorting by date. Keep the default page size modest and validate client limits."
+  },
+  {
+    "name": "Garden Watering Schedule",
+    "category": "Lifestyle",
+    "description": "Care for a fictional balcony herb garden.",
+    "content": "Check the soil before watering basil and mint. Water the roots in the morning and allow excess water to drain. Give seedlings indirect sunlight during the first week. Keep a weekly notebook of growth and adjust watering during warmer weather. Trim damaged leaves regularly and leave enough space between pots for airflow."
+  }
+]

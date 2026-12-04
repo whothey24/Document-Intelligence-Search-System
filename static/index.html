@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document Search</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<main>
+<header><div><span class="eyebrow">DOCUMENT LIBRARY</span><h1>Find the right document.</h1><p>Search by keyword or ask a question. See what matched and why.</p></div><button id="new-document">Add document</button></header>
+<form id="search-form"><label for="query">Search your library</label><div class="search-row"><input id="query" maxlength="500" placeholder="e.g. Where can I learn about database design?" required minlength="2"><button type="submit">Search</button></div><div class="options"><label><input type="radio" name="mode" value="question" checked> Question</label><label><input type="radio" name="mode" value="keyword"> Keyword</label><button id="browse" type="button" class="text-button">Browse all</button></div></form>
+<div id="status" role="status" aria-live="polite"></div><div id="results" class="results"></div>
+<footer>Fictional sample data · Local SQLite storage · Scores measure text relevance</footer>
+</main>
+<dialog id="viewer"><div class="dialog-heading"><span class="eyebrow">DOCUMENT</span><button type="button" data-close="viewer" class="secondary">Close</button></div><h2 id="view-name"></h2><p id="view-meta" class="muted"></p><p id="view-description"></p><div id="view-content"></div><p id="view-dates" class="muted"></p><div class="actions"><button id="edit-document">Edit</button><button id="delete-document" class="danger">Delete</button></div></dialog>
+<dialog id="editor"><div class="dialog-heading"><h2 id="editor-title">Add document</h2><button type="button" data-close="editor" class="secondary">Cancel</button></div><form id="document-form"><label for="name">Document name</label><input id="name" name="name" maxlength="160" required><label for="category">Category</label><input id="category" name="category" maxlength="80" required><label for="description">Short description</label><textarea id="description" name="description" maxlength="500" rows="2" required></textarea><label for="content">Content</label><textarea id="content" name="content" maxlength="50000" rows="9" required></textarea><p id="form-error" role="alert"></p><button type="submit" id="save-document">Save document</button></form></dialog>
+</body></html>
